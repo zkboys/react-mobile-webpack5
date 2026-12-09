@@ -1,4 +1,4 @@
-import {useState, useEffect} from 'react';
+import {useState} from 'react';
 import {useNavigate} from 'react-router';
 import {Button, Form, Input} from 'antd-mobile';
 import {PageContent} from 'src/components';
@@ -6,7 +6,6 @@ import {useFunction} from '@ra-lib/hooks';
 import config from 'src/commons/config-hoc';
 import s from './style.module.less';
 import {setLoginUser, toHome} from 'src/commons';
-import {IS_DEV} from 'src/config';
 
 export default config({
     title: '欢迎登录',
@@ -28,13 +27,6 @@ export default config({
         toHome();
     });
 
-    // 开发测试时，表单填充
-    useEffect(() => {
-        IS_DEV && form.setFieldsValue({
-            account: '123',
-            password: '123',
-        });
-    }, [form]);
     return (
         <PageContent className={s.root} loading={loading}>
             <div className={s.rootInner}>
